@@ -16,6 +16,7 @@ Monorepo of official Mendix pluggable web widgets. pnpm workspaces + Turbo.
 - Jest + RTL for unit tests (src/\*_/**tests**/_.spec.ts)
 - Vitest browser mode for component tests (component-tests/\*.spec.tsx), in widgets that have a `test:browser` script
 - Playwright for E2E (e2e/\*.spec.js)
+- MobX widgets and shared packages: follow docs/requirements/mobx-mvvm-guidelines.md (layers, view-models, effects, observer rules)
 
 ## Code Comments
 
@@ -37,6 +38,8 @@ Judge each test against two imaginary edits:
 - **Change only the internals** and keep every observable result. The test must still pass. If it fails, it's pinned to the implementation.
 
 Drive components through RTL queries and user events. Derive expected values from the requirement. Pair "this never happens" with a case where it does.
+
+Mock Mendix values the way the client delivers them: after `setValue` or any other change, re-render with a new object from the builder (`builder.build()`) and assert the value passed to `setValue`, not `.value` on the old object.
 
 Pick the layer from what the behavior depends on. Logic and state: a unit test. What the browser does (size, position, scrolling, focus, keyboard, canvas, pointer input, observers): a component test, because jsdom has no layout and a stubbed `getBoundingClientRect` or `ResizeObserver` only checks the stub. Runtime data and actions: an e2e test. Details: docs/requirements/component-test-guidelines.md.
 

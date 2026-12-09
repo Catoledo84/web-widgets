@@ -45,6 +45,14 @@ All these files are part of an internal package called `run-e2e`, where all the 
 └── playwright.config.cjs
 ```
 
+### Chunks in CI
+
+CI splits the packages with e2e tests over up to 8 jobs (chunks), planned by `bin/run-e2e-in-chunks.mjs`. On pull requests it takes only the packages that the change affects, about 3 per chunk, and none when only unit tests, component tests or docs changed. It balances the chunks by how long each package took in CI, which is mostly building the widget and starting its app, not the number of spec files. Those times are in `e2e-durations.json`. When the chunks of a full run (a push to `main`) finish far apart, refresh it from that run:
+
+```sh
+node automation/run-e2e/bin/update-e2e-durations.mjs --run <run id>
+```
+
 ## Executing E2E tests locally
 
 Please make sure to follow these steps:
@@ -86,6 +94,20 @@ $ E2E_HOST_NETWORK=1 pnpm run e2e
 ```
 
 On Linux the runtime containers run as root. After each run, and before the next one, the runner hands the files they write in `tests/` and `results/` back to your user. You don't need `sudo` to clean up the test project.
+
+### Where the mxbuild and mxruntime images come from
+
+`pnpm run e2e` uses a local `mxbuild:<version>` and `mxruntime:<version>` image when you have one. Otherwise it pulls the image from `ghcr.io/mendix/web-widgets`, and if that fails it builds the image from `docker/`. The registry tag is the Mendix version plus a hash of the Dockerfile, so a changed Dockerfile is built locally until its image is published.
+
+The [Publish mxbuild and mxruntime images](../../.github/workflows/PublishMxImages.yml) workflow publishes them from `main` when `mendix-versions.json` or a Dockerfile changes. To publish a new Mendix version before the pull request that adds it is merged, run that workflow from `main` with the version as input.
+
+To pull the images on your own machine, log in to GHCR with a personal access token that has the `read:packages` scope:
+
+```sh
+$ echo <token> | docker login ghcr.io -u <github-user> --password-stdin
+```
+
+Release candidate runs (`RC=true`) always build their images from the downloaded Mendix build. Those images are never pulled or published.
 
 ### Focusing a test
 

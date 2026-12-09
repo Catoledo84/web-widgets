@@ -1,9 +1,12 @@
-FROM --platform=$BUILDPLATFORM eclipse-temurin:21-jdk-jammy
+FROM --platform=$BUILDPLATFORM eclipse-temurin:21-jdk-noble
 
 ARG MENDIX_VERSION
 ARG BUILDPLATFORM
 
 ENV LD_PRELOAD=libfontconfig.so.1
+
+# The Ubuntu archive is sometimes unreachable from CI runners for a short while.
+RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-retries
 
 SHELL ["/bin/bash", "-c"]
 RUN \
@@ -28,7 +31,7 @@ echo "Downloading mxbuild ${MENDIX_VERSION} and docker building for ${BUILDPLATF
 \
     rm -rf /var/lib/apt/lists/* && \
     apt-get update --allow-insecure-repositories -qqy && \
-    apt-get install -qqy --allow-unauthenticated libicu70 libgdiplus libfontconfig1 && \
+    apt-get install -qqy --allow-unauthenticated libicu74 libgdiplus libfontconfig1 && \
     apt-get -qqy remove --auto-remove wget && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
