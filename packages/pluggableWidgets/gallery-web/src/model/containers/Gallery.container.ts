@@ -25,6 +25,8 @@ import { SelectionCounterViewModel } from "@mendix/widget-plugin-grid/selection-
 import { DerivedPropsGate } from "@mendix/widget-plugin-mobx-kit/main";
 import { generateUUID } from "@mendix/widget-plugin-platform/framework/generate-uuid";
 import { SortStoreHost } from "@mendix/widget-plugin-sorting/stores/SortStoreHost";
+import { createDynamicFilterModel } from "../../features/dynamic-filter/createDynamicFilterModel";
+import { DynamicFilterViewModel } from "../../features/dynamic-filter/DynamicFilter.viewModel";
 import { createItemEventsVMAtom } from "../../features/item-interaction/ItemEvents.viewModel";
 import { createSettingsStorage } from "../../features/settings-storage/create-settings-storage";
 import { GallerySettingsSyncService } from "../../features/settings-storage/GallerySettingsSync.service";
@@ -100,17 +102,23 @@ const _03_filterBindings: BindingGroup = {
     inject() {
         injected(CombinedFilter, CORE.setupService, GY.combinedFilterConfig);
         injected(WidgetFilterAPI, GY.parentChannelName, GY.filterHost);
+        injected(createDynamicFilterModel, CORE.mainGate, GY.layoutService);
     },
     define(container: Container) {
         container.bind(GY.filterAPI).toInstance(WidgetFilterAPI).inSingletonScope();
         container.bind(GY.filterHost).toInstance(CustomFilterHost).inSingletonScope();
+        container.bind(GY.dynamicFilterModel).toInstance(createDynamicFilterModel).inSingletonScope();
         container.bind(GY.combinedFilter).toInstance(CombinedFilter).inSingletonScope();
     },
-    init(container, { config }) {
+    init(container, { config, props }) {
         container.bind(GY.parentChannelName).toConstant(config.filtersChannelName);
+        // The dynamic filter is one more input, combined with the filter widgets using AND.
+        // It is only added when enabled, so a gallery without it filters exactly as before.
         container.bind(GY.combinedFilterConfig).toConstant({
             stableKey: config.name,
-            inputs: [container.get(GY.filterHost)]
+            inputs: props.dynamicFilterEnabled
+                ? [container.get(GY.filterHost), container.get(GY.dynamicFilterModel)]
+                : [container.get(GY.filterHost)]
         });
     },
     postInit(container, { props }) {
@@ -320,6 +328,15 @@ const _10_settingsBindings: BindingGroup = {
     }
 };
 
+const _11_dynamicFilterBindings: BindingGroup = {
+    inject() {
+        injected(DynamicFilterViewModel, CORE.mainGate, GY.layoutService);
+    },
+    define(container) {
+        container.bind(GY.dynamicFilterVM).toInstance(DynamicFilterViewModel).inSingletonScope();
+    }
+};
+
 const groups = [
     _01_coreBindings,
     _02_queryBindings,
@@ -330,7 +347,8 @@ const groups = [
     _07_selectionBindings,
     _08_paginationBindings,
     _09_itemEventsBindings,
-    _10_settingsBindings
+    _10_settingsBindings,
+    _11_dynamicFilterBindings
 ];
 
 // Inject tokens from groups

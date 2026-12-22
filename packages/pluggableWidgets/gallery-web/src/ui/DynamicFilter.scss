@@ -1,0 +1,353 @@
+// Styles of the built-in dynamic filter: the Filters button and its panel.
+// Look and feel follows the Atlas UI Kit. Every value is an Atlas CSS variable with a fallback,
+// so the widget also looks right in a theme that doesn't define them.
+
+$brand: var(--brand-primary, #264ae5);
+$brand-soft: var(--color-primary-lighter, #eef1fd);
+$danger: var(--brand-danger, #e33f4e);
+$border: var(--border-color-default, #ced0d3);
+$line: var(--gray-lighter, #e7e7e9);
+$text: var(--font-color-default, #0a1325);
+$text-muted: var(--font-color-detail, #6c7180);
+// Field borders, "Where" and the remove and close icons.
+$strong-gray: var(--gray-600, #939599);
+$primary-bg: var(--btn-primary-bg, var(--brand-primary, #264ae5));
+$primary-border: var(--btn-primary-border-color, var(--brand-primary, #264ae5));
+$primary-color: var(--btn-primary-color, #fff);
+$primary-hover: var(--btn-primary-bg-hover, color-mix(in srgb, var(--brand-primary, #264ae5) 80%, #000));
+$surface: var(--bg-color, #fff);
+$surface-muted: var(--bg-color-secondary, #f7f8fa);
+$radius: var(--border-radius-default, 4px);
+$focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-primary, #264ae5) 25%, transparent);
+
+// Shared look of the buttons in the panel.
+@mixin df-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 var(--spacing-small, 12px);
+    border: 1px solid $border;
+    border-radius: $radius;
+    background: $surface;
+    color: $text;
+    font: inherit;
+    font-size: var(--font-size-default, 14px);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid $brand;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+@mixin df-field {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid $strong-gray;
+    border-radius: $radius;
+    background: $surface;
+    color: $text;
+    font: inherit;
+    font-size: var(--font-size-default, 14px);
+
+    &:hover:not(:disabled) {
+        border-color: $text;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: $brand;
+        box-shadow: $focus-ring;
+    }
+
+    &:disabled {
+        background: $surface-muted;
+        color: $text-muted;
+        cursor: not-allowed;
+    }
+}
+
+/* ==========================================================================
+   Bar and Filters button
+========================================================================== */
+.widget-gallery-dynamic-filter-bar {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    padding: var(--spacing-small, 8px) 0;
+
+    &.widget-gallery-dynamic-filter-bar-end {
+        justify-content: flex-end;
+
+        .widget-gallery-dynamic-filter-panel:not(.widget-gallery-dynamic-filter-panel-sheet) {
+            right: 0;
+            left: auto;
+        }
+    }
+}
+
+.widget-gallery-dynamic-filter-button {
+    @include df-button;
+
+    height: 36px;
+    padding: 0 14px;
+    border-color: $primary-border;
+    background: $primary-bg;
+    color: $primary-color;
+
+    &:hover {
+        border-color: $primary-hover;
+        background: $primary-hover;
+    }
+}
+
+/* ==========================================================================
+   Panel
+========================================================================== */
+.widget-gallery-dynamic-filter-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: min(700px, 100%);
+    max-height: 540px;
+    overflow: auto;
+    border: 1px solid $border;
+    border-radius: 6px;
+    background: $surface;
+    color: $text;
+    font-size: var(--font-size-default, 14px);
+    box-shadow: 0 10px 28px rgba(10, 19, 37, 0.18);
+
+    &:focus-visible {
+        outline: 2px solid $brand;
+        outline-offset: -2px;
+    }
+
+    // Phone width: modal bottom sheet.
+    &.widget-gallery-dynamic-filter-panel-sheet {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1001;
+        width: auto;
+        max-height: 86vh;
+        border-right: 0;
+        border-bottom: 0;
+        border-left: 0;
+        border-radius: 16px 16px 0 0;
+
+        .widget-gallery-dynamic-filter-actions button {
+            min-height: 44px;
+        }
+    }
+}
+
+.widget-gallery-dynamic-filter-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(10, 19, 37, 0.45);
+}
+
+.widget-gallery-dynamic-filter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 12px 8px 12px 16px;
+    border-bottom: 1px solid $line;
+}
+
+.widget-gallery-dynamic-filter-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: inherit;
+}
+
+.widget-gallery-dynamic-filter-close {
+    align-self: center;
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: $strong-gray;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background: $surface-muted;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $brand;
+        outline-offset: 2px;
+    }
+}
+
+.widget-gallery-dynamic-filter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+/* ==========================================================================
+   Condition rows
+========================================================================== */
+.widget-gallery-dynamic-filter-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.widget-gallery-dynamic-filter-rule {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 8px;
+
+    select,
+    input {
+        @include df-field;
+
+        flex: 1 1 120px;
+    }
+
+    // The native arrow can't be moved, so draw our own with space between it and the edge.
+    select {
+        appearance: none;
+        padding-right: 30px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23939599' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+    }
+
+    // Value takes a bit more room than field and operator.
+    input {
+        flex-grow: 1.2;
+    }
+}
+
+// "Where" and the AND/OR select take the same width, so the field column lines up.
+.widget-gallery-dynamic-filter-rule-join {
+    flex: 0 0 72px;
+    font-size: var(--font-size-small, 12px);
+    font-weight: var(--font-weight-normal, 400);
+    color: $strong-gray;
+
+    > span {
+        padding-left: 4px;
+    }
+
+    select {
+        flex: none;
+        width: 100%;
+        font-weight: 600;
+        color: $text;
+    }
+}
+
+.widget-gallery-dynamic-filter-remove {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: $radius;
+    background: transparent;
+    color: $strong-gray;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background: $surface-muted;
+        color: $text;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $brand;
+        outline-offset: 2px;
+    }
+}
+
+/* ==========================================================================
+   Footer: Add filter and Remove all
+========================================================================== */
+.widget-gallery-dynamic-filter-actions {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px;
+    border-top: 1px solid $line;
+}
+
+.widget-gallery-dynamic-filter-actions-end {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.widget-gallery-dynamic-filter-add,
+.widget-gallery-dynamic-filter-remove-all {
+    @include df-button;
+
+    border-color: $brand;
+    color: $brand;
+
+    &:hover:not(:disabled) {
+        background: $brand-soft;
+    }
+}
+
+.widget-gallery-dynamic-filter-apply {
+    @include df-button;
+
+    border-color: $primary-border;
+    background: $primary-bg;
+    color: $primary-color;
+
+    &:hover {
+        border-color: $primary-hover;
+        background: $primary-hover;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .widget-gallery-dynamic-filter-backdrop {
+        animation: widget-gallery-dynamic-filter-fade 0.2s;
+    }
+}
+
+@keyframes widget-gallery-dynamic-filter-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+// Icons sit before the text and keep their size.
+.widget-gallery-dynamic-filter-button > svg,
+.widget-gallery-dynamic-filter-remove-all > svg {
+    flex: none;
+}

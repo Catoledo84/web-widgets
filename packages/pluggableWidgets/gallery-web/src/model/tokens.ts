@@ -27,6 +27,8 @@ import { SelectionCounterViewModel } from "@mendix/widget-plugin-grid/selection-
 import { ComputedAtom, DerivedPropsGate, SetupComponentHost } from "@mendix/widget-plugin-mobx-kit/main";
 import { SortAPI } from "@mendix/widget-plugin-sorting/react/context";
 import { SortInstruction } from "@mendix/widget-plugin-sorting/types/store";
+import { DynamicFilterModel } from "../features/dynamic-filter/core";
+import { DynamicFilterViewModel } from "../features/dynamic-filter/DynamicFilter.viewModel";
 import { ItemEventsViewModel } from "../features/item-interaction/ItemEvents.viewModel";
 import { GallerySettingsSyncService } from "../features/settings-storage/GallerySettingsSync.service";
 import { ObservableStorage } from "../features/settings-storage/storage";
@@ -91,6 +93,7 @@ export const GY_TOKENS = {
     combinedFilterConfig: token<CombinedFilterConfig>(label("@config:combinedFilterConfig")),
     filterAPI: token<FilterAPI>(label("@service:filterAPI")),
     filterHost: token<CustomFilterHost>(label("@service:filterHost")),
+    dynamicFilterModel: token<DynamicFilterModel>(label("@service:dynamicFilterModel")),
     parentChannelName: token<string>(label("@const:parentChannelName")),
 
     // sorting
@@ -102,6 +105,7 @@ export const GY_TOKENS = {
     galleryRootVM: token<GalleryRootViewModel>(label("@viewModel:galleryRootVM")),
     galleryItemVM: token<GalleryItemViewModel>(label("@viewModel:galleryItemVM")),
     emptyPlaceholderVM: token<EmptyPlaceholderViewModel>(label("@viewModel:emptyPlaceholderVM")),
+    dynamicFilterVM: token<DynamicFilterViewModel>(label("@viewModel:dynamicFilterVM")),
 
     // loader
     loaderConfig: token<{ refreshIndicator: boolean; showSilentRefresh: boolean }>(label("@config:loaderConfig")),

@@ -4,6 +4,7 @@ import { Pagination as PagingButtons } from "@mendix/widget-plugin-grid/componen
 import { getGlobalSortContext, SortAPI } from "@mendix/widget-plugin-sorting/react/context";
 import { GalleryPreviewProps } from "../typings/GalleryProps";
 import { LoadMoreButton } from "./components/LoadMore";
+import { FilterIcon } from "./features/dynamic-filter/FilterIcon";
 import { parsePagingAlignment } from "./helpers/pagingAlignment";
 import { BarElement, resolveSlots } from "./helpers/resolveSlots";
 import "./ui/GalleryPreview.scss";
@@ -21,6 +22,7 @@ function Preview(props: GalleryPreviewProps): ReactElement {
             <Root>
                 <div className="widget-gallery-top-bar">
                     <TopControls />
+                    <DynamicFilterBar />
                     <Header />
                     <Content />
                     <Footer />
@@ -100,6 +102,26 @@ const TopControls = (): ReactNode => {
             <div className="widget-gallery-tb-start">{getElementForSlot(slots.start, elements)}</div>
             <div className="widget-gallery-tb-middle">{getElementForSlot(slots.middle, elements)}</div>
             <div className="widget-gallery-tb-end">{getElementForSlot(slots.end, elements)}</div>
+        </div>
+    );
+};
+
+const DynamicFilterBar = (): ReactNode => {
+    const props = useProps();
+    if (!props.dynamicFilterEnabled || props.dynamicFilterTrigger !== "button") {
+        return null;
+    }
+
+    return (
+        <div
+            className={classNames("widget-gallery-dynamic-filter-bar", {
+                "widget-gallery-dynamic-filter-bar-end": props.dynamicFilterButtonPosition === "end"
+            })}
+        >
+            <button type="button" className="widget-gallery-dynamic-filter-button">
+                <FilterIcon />
+                {props.dynamicFilterButtonCaption || "Filters"}
+            </button>
         </div>
     );
 };

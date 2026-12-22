@@ -21,3 +21,26 @@
     // to the surrounding container instead.
     pointer-events: none;
 }
+
+// Design-mode preview of the built-in dynamic filter button (runtime styles come with the real bar).
+.widget-gallery-dynamic-filter-bar {
+    display: flex;
+    justify-content: flex-start;
+    padding: 8px 0;
+
+    &.widget-gallery-dynamic-filter-bar-end {
+        justify-content: flex-end;
+    }
+}
+
+.widget-gallery-dynamic-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--btn-primary-border-color, var(--brand-primary, #264ae5));
+    border-radius: var(--border-radius-default, 4px);
+    background: var(--btn-primary-bg, var(--brand-primary, #264ae5));
+    color: var(--btn-primary-color, #fff);
+    font-weight: 600;
+}
