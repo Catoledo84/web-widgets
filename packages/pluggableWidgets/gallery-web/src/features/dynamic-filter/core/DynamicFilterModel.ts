@@ -91,7 +91,7 @@ export class DynamicFilterModel {
         return combineConditions(conditions, this.appliedCombine);
     }
 
-    private get appliedCombine(): Combine {
+    get appliedCombine(): Combine {
         return this.options.getCombineMode() === "and" ? "and" : this.applied.combine;
     }
 
@@ -199,6 +199,19 @@ export class DynamicFilterModel {
         this.rules = [];
         this.chosenCombine = "and";
         this.commit();
+    }
+
+    /**
+     * Removes one rule from the data at once, also when changes normally wait for Apply.
+     * Other edits that wait for Apply stay waiting.
+     */
+    removeApplied(id: string): void {
+        this.rules = this.rules.filter(rule => rule.id !== id);
+        if (this.options.isLive()) {
+            this.commit();
+        } else {
+            this.applied = { ...this.applied, rules: this.applied.rules.filter(rule => rule.id !== id) };
+        }
     }
 
     /** Applies the edited rules. */

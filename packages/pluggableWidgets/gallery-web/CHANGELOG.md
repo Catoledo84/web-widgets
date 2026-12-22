@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- We added dynamic filtering to the Gallery. When enabled, a "Filters" button appears in the filter section above the items. It opens a panel where end-users build their own conditions (attribute, operator and value) on the attributes you choose, and combine them with AND or OR.
+- We added dynamic filtering to the Gallery. When enabled, a "Filters" button appears in the filter section above the items. Active conditions show as pills that can be removed one by one or all at once. It opens a panel where end-users build their own conditions (attribute, operator and value) on the attributes you choose, and combine them with AND or OR.
 - We added the "Open dynamic filter" JavaScript action to the Data Widgets module, to open the panel from your own button.
 
 ## [3.11.9] - 2026-11-04

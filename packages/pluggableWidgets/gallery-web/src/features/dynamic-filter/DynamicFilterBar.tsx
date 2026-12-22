@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { observer } from "mobx-react-lite";
 import { ReactElement, useId } from "react";
 import { DynamicFilterPanel } from "./DynamicFilterPanel";
+import { DynamicFilterPills } from "./DynamicFilterPills";
 import { FilterIcon } from "./FilterIcon";
 import { useDynamicFilterVM } from "../../model/hooks/injection-hooks";
 
@@ -37,6 +38,7 @@ export const DynamicFilterBar = observer(function DynamicFilterBar(): ReactEleme
                     {vm.buttonCaption}
                 </button>
             ) : null}
+            <DynamicFilterPills />
             {vm.isOpen ? <DynamicFilterPanel id={panelId} /> : null}
         </div>
     );

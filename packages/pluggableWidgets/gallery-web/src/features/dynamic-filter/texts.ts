@@ -7,6 +7,10 @@ import { Combine, FieldKind, OperatorId } from "./core";
  */
 export const texts = {
     close: "Close",
+    activeFilters: "Active filters",
+    editFilter: (filter: string): string => `Edit filter: ${filter}`,
+    removeFilter: (filter: string): string => `Remove filter: ${filter}`,
+    clearAll: "Clear all",
     condition: (n: number): string => `Condition ${n}`,
     where: "Where",
     field: "Field",

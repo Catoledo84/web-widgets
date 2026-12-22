@@ -34,6 +34,19 @@ export const DynamicFilterPanel = observer(function DynamicFilterPanel({ id }: {
         }
     }, [isSheet]);
 
+    // A click on a pill moves focus to the value of its condition.
+    const { editRuleId } = vm;
+    useEffect(() => {
+        if (!editRuleId) {
+            return;
+        }
+        const row = panelRef.current?.querySelector(`[data-rule-id="${editRuleId}"]`);
+        const controls = row?.querySelectorAll<HTMLElement>("input, select:not([disabled])");
+        const value = row?.querySelector<HTMLElement>("input") ?? controls?.[controls.length - 1];
+        value?.focus();
+        vm.editDone();
+    }, [editRuleId, vm]);
+
     // Non-modal popover closes on a press outside the bar (the button toggles by itself).
     useEffect(() => {
         if (isSheet) {

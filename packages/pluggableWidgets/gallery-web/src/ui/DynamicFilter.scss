@@ -84,8 +84,16 @@ $focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-primary, #264ae5) 25%, tra
 .widget-gallery-dynamic-filter-bar {
     position: relative;
     display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: var(--spacing-small, 8px);
     justify-content: flex-start;
     padding: var(--spacing-small, 8px) 0;
+
+    // A line separates the pills from the items.
+    &:has(.widget-gallery-dynamic-filter-pills) {
+        border-bottom: 1px solid $line;
+    }
 
     &.widget-gallery-dynamic-filter-bar-end {
         justify-content: flex-end;
@@ -109,6 +117,96 @@ $focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-primary, #264ae5) 25%, tra
     &:hover {
         border-color: $primary-hover;
         background: $primary-hover;
+    }
+}
+
+/* ==========================================================================
+   Pills: the conditions that filter the data
+========================================================================== */
+.widget-gallery-dynamic-filter-pills {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: var(--font-size-small, 13px);
+}
+
+.widget-gallery-dynamic-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    max-width: 280px;
+    height: 28px;
+    padding: 0 2px 0 10px;
+    border: 1px solid color-mix(in srgb, var(--brand-primary, #264ae5) 28%, #fff);
+    border-radius: 14px;
+    background: $brand-soft;
+    color: $text;
+    white-space: nowrap;
+}
+
+.widget-gallery-dynamic-filter-pill-text {
+    overflow: hidden;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+
+    strong {
+        font-weight: 600;
+    }
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.widget-gallery-dynamic-filter-pill-remove {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: $brand;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background: color-mix(in srgb, var(--brand-primary, #264ae5) 14%, transparent);
+    }
+}
+
+.widget-gallery-dynamic-filter-pills-clear {
+    min-height: 24px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: $brand;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.widget-gallery-dynamic-filter-pill-text,
+.widget-gallery-dynamic-filter-pill-remove,
+.widget-gallery-dynamic-filter-pills-clear {
+    &:focus-visible {
+        outline: 2px solid $brand;
+        outline-offset: 1px;
     }
 }
 

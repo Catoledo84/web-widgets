@@ -21,7 +21,12 @@ export const DynamicFilterRuleRow = observer(function DynamicFilterRuleRow({
     const count = valueCount(rule.operator);
 
     return (
-        <div role="group" aria-label={texts.condition(index + 1)} className="widget-gallery-dynamic-filter-rule">
+        <div
+            data-rule-id={rule.id}
+            role="group"
+            aria-label={texts.condition(index + 1)}
+            className="widget-gallery-dynamic-filter-rule"
+        >
             <div className="widget-gallery-dynamic-filter-rule-join">
                 {index === 0 ? <span>{texts.where}</span> : <CombineSelect index={index} />}
             </div>

@@ -19,6 +19,8 @@ const DEFAULT_CAPTION = "Filters";
 /** State and texts of the built-in dynamic filter bar and its panel. */
 export class DynamicFilterViewModel {
     private open_ = false;
+    /** The rule whose inputs should get focus, set by a click on its pill. */
+    editRuleId: string | undefined = undefined;
 
     constructor(
         private gate: DerivedPropsGate<DynamicFilterProps>,
@@ -76,7 +78,18 @@ export class DynamicFilterViewModel {
         }
     }
 
+    /** Opens the panel on one rule. */
+    edit(ruleId: string): void {
+        this.editRuleId = ruleId;
+        this.open();
+    }
+
+    editDone(): void {
+        this.editRuleId = undefined;
+    }
+
     close(): void {
+        this.editRuleId = undefined;
         this.open_ = false;
     }
 
