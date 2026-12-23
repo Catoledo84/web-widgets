@@ -84,10 +84,10 @@ $focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-primary, #264ae5) 25%, tra
 .widget-gallery-dynamic-filter-bar {
     position: relative;
     display: flex;
-    flex-flow: row wrap;
-    align-items: center;
+    // The pills sit below the Filters button, aligned to the same side.
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-small, 8px);
-    justify-content: flex-start;
     padding: var(--spacing-small, 8px) 0;
 
     // A line separates the pills from the items.
@@ -96,7 +96,11 @@ $focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-primary, #264ae5) 25%, tra
     }
 
     &.widget-gallery-dynamic-filter-bar-end {
-        justify-content: flex-end;
+        align-items: flex-end;
+
+        .widget-gallery-dynamic-filter-pills {
+            justify-content: flex-end;
+        }
 
         .widget-gallery-dynamic-filter-panel:not(.widget-gallery-dynamic-filter-panel-sheet) {
             right: 0;
