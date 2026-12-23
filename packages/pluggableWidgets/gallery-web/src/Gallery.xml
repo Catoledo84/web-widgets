@@ -216,6 +216,123 @@
                 </property>
             </propertyGroup>
         </propertyGroup>
+        <propertyGroup caption="Dynamic filtering">
+            <propertyGroup caption="General">
+                <property key="dynamicFilterEnabled" type="boolean" defaultValue="false">
+                    <caption>Enable dynamic filtering</caption>
+                    <description>Lets end users build their own filter rules (field, operator, value) for this gallery.</description>
+                </property>
+                <property key="dynamicFilterFields" type="object" isList="true" required="false">
+                    <caption>Filterable attributes</caption>
+                    <description>The attributes end users can filter on. A gallery has no columns, so list them here.</description>
+                    <properties>
+                        <propertyGroup caption="General">
+                            <property key="attribute" type="attribute" dataSource="../datasource">
+                                <caption>Attribute</caption>
+                                <description>The attributes of the data source that end-users can filter on.</description>
+                                <attributeTypes>
+                                    <attributeType name="String" />
+                                    <attributeType name="AutoNumber" />
+                                    <attributeType name="Boolean" />
+                                    <attributeType name="DateTime" />
+                                    <attributeType name="Decimal" />
+                                    <attributeType name="Enum" />
+                                    <attributeType name="Integer" />
+                                    <attributeType name="Long" />
+                                </attributeTypes>
+                            </property>
+                            <property key="label" type="textTemplate" required="true">
+                                <caption>Label</caption>
+                                <description>Name of the attribute shown to end users in the filter panel and chips.</description>
+                            </property>
+                        </propertyGroup>
+                    </properties>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Trigger">
+                <property key="dynamicFilterTrigger" type="enumeration" defaultValue="button">
+                    <caption>Show trigger</caption>
+                    <description>"None" hides the built-in button. Open the panel with the "Open dynamic filter" action instead.</description>
+                    <enumerationValues>
+                        <enumerationValue key="button">Button above items</enumerationValue>
+                        <enumerationValue key="none">None</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="dynamicFilterButtonPosition" type="enumeration" defaultValue="start">
+                    <caption>Button position</caption>
+                    <description>Where the Filters button is placed in the filter section.</description>
+                    <enumerationValues>
+                        <enumerationValue key="start">Left</enumerationValue>
+                        <enumerationValue key="end">Right</enumerationValue>
+                    </enumerationValues>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Behavior">
+                <property key="dynamicFilterApplyMode" type="enumeration" defaultValue="auto">
+                    <caption>Apply changes</caption>
+                    <description>Auto applies changes live on desktop and with an Apply button on phone.</description>
+                    <enumerationValues>
+                        <enumerationValue key="auto">Auto</enumerationValue>
+                        <enumerationValue key="button">Always with Apply button</enumerationValue>
+                        <enumerationValue key="live">Always live</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="dynamicFilterCombineRules" type="enumeration" defaultValue="andOr">
+                    <caption>Combine rules</caption>
+                    <description>One choice applies to all rules. End users cannot mix AND and OR.</description>
+                    <enumerationValues>
+                        <enumerationValue key="andOr">AND or OR (end user chooses)</enumerationValue>
+                        <enumerationValue key="and">AND only</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="dynamicFilterShowResultCount" type="boolean" defaultValue="false">
+                    <caption>Announce result count</caption>
+                    <description>Tells assistive technology how many items match. This can require an extra count query.</description>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Texts">
+                <property key="dynamicFilterButtonCaption" type="textTemplate" required="false">
+                    <caption>Button caption</caption>
+                    <description>Text of the Filters button. Defaults to &quot;Filters&quot;.</description>
+                    <translations>
+                        <translation lang="en_US">Filters</translation>
+                        <translation lang="nl_NL">Filters</translation>
+                    </translations>
+                </property>
+                <property key="dynamicFilterAddConditionCaption" type="textTemplate" required="false">
+                    <caption>Add filter caption</caption>
+                    <description>Text of the button that adds a filter. Defaults to &quot;Add filter&quot;.</description>
+                    <translations>
+                        <translation lang="en_US">Add filter</translation>
+                        <translation lang="nl_NL">Filter toevoegen</translation>
+                    </translations>
+                </property>
+                <property key="dynamicFilterApplyCaption" type="textTemplate" required="false">
+                    <caption>Apply caption</caption>
+                    <description>Text of the button that applies the conditions. Defaults to &quot;Apply&quot;.</description>
+                    <translations>
+                        <translation lang="en_US">Apply</translation>
+                        <translation lang="nl_NL">Toepassen</translation>
+                    </translations>
+                </property>
+                <property key="dynamicFilterClearAllCaption" type="textTemplate" required="false">
+                    <caption>Remove all caption</caption>
+                    <description>Text of the button that removes all conditions. Defaults to &quot;Remove all&quot;.</description>
+                    <translations>
+                        <translation lang="en_US">Remove all</translation>
+                        <translation lang="nl_NL">Alles verwijderen</translation>
+                    </translations>
+                </property>
+                <property key="dynamicFilterPanelTitle" type="textTemplate" required="false">
+                    <caption>Panel description</caption>
+                    <description>Assistive technology will read this upon reaching the filter panel.</description>
+                    <translations>
+                        <translation lang="en_US">Filters</translation>
+                        <translation lang="nl_NL">Filters</translation>
+                    </translations>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
         <propertyGroup caption="Personalization">
             <propertyGroup caption="Configuration">
                 <property key="stateStorageType" type="enumeration" defaultValue="attribute">

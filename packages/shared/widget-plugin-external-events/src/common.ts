@@ -8,5 +8,8 @@ export const $events = Object.freeze({
     },
     selection: {
         clear: "selection.clear"
+    },
+    dynamicFilter: {
+        open: "dynamicFilter.open"
     }
 });

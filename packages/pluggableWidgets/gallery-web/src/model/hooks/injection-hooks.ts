@@ -4,6 +4,8 @@ import { CORE_TOKENS as CORE, GY_TOKENS as GY } from "../tokens";
 export const [useGalleryRootVM] = createInjectionHooks(GY.galleryRootVM);
 export const [useGalleryItemVM] = createInjectionHooks(GY.galleryItemVM);
 export const [useEmptyPlaceholderVM] = createInjectionHooks(GY.emptyPlaceholderVM);
+export const [useDynamicFilterVM] = createInjectionHooks(GY.dynamicFilterVM);
+export const [useDynamicFilterModel] = createInjectionHooks(GY.dynamicFilterModel);
 
 export const [useMainGate] = createInjectionHooks(CORE.mainGate);
 export const [useItems] = createInjectionHooks(CORE.items);

@@ -8,6 +8,7 @@ import {
     DynamicValue,
     EditableValue,
     ListActionValue,
+    ListAttributeValue,
     ListExpressionValue,
     ListValue,
     ListWidgetValue,
@@ -33,7 +34,25 @@ export type PagingPositionEnum = "bottom" | "top" | "both";
 
 export type ShowEmptyPlaceholderEnum = "none" | "custom";
 
+export interface DynamicFilterFieldsType {
+    attribute: ListAttributeValue<string | Big | boolean | Date>;
+    label: DynamicValue<string>;
+}
+
+export type DynamicFilterTriggerEnum = "button" | "none";
+
+export type DynamicFilterButtonPositionEnum = "start" | "end";
+
+export type DynamicFilterApplyModeEnum = "auto" | "button" | "live";
+
+export type DynamicFilterCombineRulesEnum = "andOr" | "and";
+
 export type StateStorageTypeEnum = "attribute" | "localStorage";
+
+export interface DynamicFilterFieldsPreviewType {
+    attribute: string;
+    label: string;
+}
 
 export interface GalleryContainerProps {
     name: string;
@@ -73,6 +92,18 @@ export interface GalleryContainerProps {
     emptyPlaceholder?: ReactNode;
     itemClass?: ListExpressionValue<string>;
     customItemKey?: ListExpressionValue<string>;
+    dynamicFilterEnabled: boolean;
+    dynamicFilterFields: DynamicFilterFieldsType[];
+    dynamicFilterTrigger: DynamicFilterTriggerEnum;
+    dynamicFilterButtonPosition: DynamicFilterButtonPositionEnum;
+    dynamicFilterApplyMode: DynamicFilterApplyModeEnum;
+    dynamicFilterCombineRules: DynamicFilterCombineRulesEnum;
+    dynamicFilterShowResultCount: boolean;
+    dynamicFilterButtonCaption?: DynamicValue<string>;
+    dynamicFilterAddConditionCaption?: DynamicValue<string>;
+    dynamicFilterApplyCaption?: DynamicValue<string>;
+    dynamicFilterClearAllCaption?: DynamicValue<string>;
+    dynamicFilterPanelTitle?: DynamicValue<string>;
     stateStorageType: StateStorageTypeEnum;
     stateStorageAttr?: EditableValue<string>;
     storeFilters: boolean;
@@ -130,6 +161,18 @@ export interface GalleryPreviewProps {
     emptyPlaceholder: { widgetCount: number; renderer: ComponentType<{ children: ReactNode; caption?: string }> };
     itemClass: string;
     customItemKey: string;
+    dynamicFilterEnabled: boolean;
+    dynamicFilterFields: DynamicFilterFieldsPreviewType[];
+    dynamicFilterTrigger: DynamicFilterTriggerEnum;
+    dynamicFilterButtonPosition: DynamicFilterButtonPositionEnum;
+    dynamicFilterApplyMode: DynamicFilterApplyModeEnum;
+    dynamicFilterCombineRules: DynamicFilterCombineRulesEnum;
+    dynamicFilterShowResultCount: boolean;
+    dynamicFilterButtonCaption: string;
+    dynamicFilterAddConditionCaption: string;
+    dynamicFilterApplyCaption: string;
+    dynamicFilterClearAllCaption: string;
+    dynamicFilterPanelTitle: string;
     stateStorageType: StateStorageTypeEnum;
     stateStorageAttr: string;
     onConfigurationChange: {} | null;

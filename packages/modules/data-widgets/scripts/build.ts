@@ -15,7 +15,13 @@ async function main(): Promise<void> {
     await runModuleSteps({
         packagePath: process.cwd(),
         steps: [
-            copyActionsFiles(["Export_To_Excel.js", "Reset_All_Filters.js", "Reset_Filter.js", "Clear_Selection.js"]),
+            copyActionsFiles([
+                "Export_To_Excel.js",
+                "Reset_All_Filters.js",
+                "Reset_Filter.js",
+                "Clear_Selection.js",
+                "Open_Dynamic_Filter.js"
+            ]),
             bundleXLSX,
             copyThemesourceToProject,
             writeModuleVersion,

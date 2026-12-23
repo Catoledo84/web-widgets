@@ -27,6 +27,13 @@ export function mockContainerProps(): GalleryContainerProps {
         storeSort: false,
         useCustomPagination: false,
         autoSelect: false,
-        loadingType: "spinner"
+        loadingType: "spinner",
+        dynamicFilterEnabled: false,
+        dynamicFilterFields: [],
+        dynamicFilterTrigger: "button",
+        dynamicFilterButtonPosition: "start",
+        dynamicFilterApplyMode: "auto",
+        dynamicFilterCombineRules: "andOr",
+        dynamicFilterShowResultCount: false
     };
 }

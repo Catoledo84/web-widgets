@@ -52,6 +52,24 @@ export function getProperties(values: GalleryPreviewProps, defaultProperties: Pr
         hidePropertyIn(defaultProperties, values, "loadMoreButtonCaption");
     }
 
+    if (!values.dynamicFilterEnabled) {
+        hidePropertiesIn(defaultProperties, values, [
+            "dynamicFilterFields",
+            "dynamicFilterTrigger",
+            "dynamicFilterButtonPosition",
+            "dynamicFilterApplyMode",
+            "dynamicFilterCombineRules",
+            "dynamicFilterShowResultCount",
+            "dynamicFilterButtonCaption",
+            "dynamicFilterAddConditionCaption",
+            "dynamicFilterApplyCaption",
+            "dynamicFilterClearAllCaption",
+            "dynamicFilterPanelTitle"
+        ]);
+    } else if (values.dynamicFilterTrigger === "none") {
+        hidePropertiesIn(defaultProperties, values, ["dynamicFilterButtonPosition", "dynamicFilterButtonCaption"]);
+    }
+
     return defaultProperties;
 }
 
@@ -93,8 +111,45 @@ export function check(values: GalleryPreviewProps): Problem[] {
                 'Set "Position of pagination" to "Above grid" or "Below grid" to choose a single position.'
         });
     }
+    errors.push(...checkDynamicFiltering(values));
 
     return errors;
+}
+
+function checkDynamicFiltering(values: GalleryPreviewProps): Problem[] {
+    if (!values.dynamicFilterEnabled) {
+        return [];
+    }
+
+    const problems: Problem[] = [];
+    const fields = values.dynamicFilterFields ?? [];
+
+    if (fields.length === 0) {
+        problems.push({
+            severity: "error",
+            property: "dynamicFilterFields",
+            message: "Add at least one filterable attribute, or disable dynamic filtering."
+        });
+    }
+
+    const attributes = fields.map(field => field.attribute).filter(attribute => attribute);
+    if (new Set(attributes).size !== attributes.length) {
+        problems.push({
+            severity: "error",
+            property: "dynamicFilterFields",
+            message: "Each attribute can be listed only once."
+        });
+    }
+
+    if (fields.some(field => !field.attribute)) {
+        problems.push({
+            severity: "error",
+            property: "dynamicFilterFields",
+            message: "Select an attribute for every filterable attribute entry."
+        });
+    }
+
+    return problems;
 }
 
 export function getPreview(values: GalleryPreviewProps, isDarkMode: boolean): StructurePreviewProps {
@@ -196,9 +251,40 @@ export function getPreview(values: GalleryPreviewProps, isDarkMode: boolean): St
               ]
             : [];
 
+    const filterBar =
+        values.dynamicFilterEnabled && values.dynamicFilterTrigger === "button"
+            ? [getDynamicFilterBarPreview(values)]
+            : [];
+
     return {
         type: "Container",
-        children: [titleHeader, filters, content, ...footer]
+        children: [titleHeader, ...filterBar, filters, content, ...footer]
+    };
+}
+
+function getDynamicFilterBarPreview(values: GalleryPreviewProps): RowLayoutProps {
+    const button: ContainerProps = {
+        type: "Container",
+        borders: true,
+        borderRadius: 4,
+        padding: 4,
+        grow: 0,
+        backgroundColor: "#264AE5",
+        children: [
+            {
+                type: "Text",
+                content: values.dynamicFilterButtonCaption || "Filters",
+                fontColor: "#FFFFFF"
+            }
+        ]
+    };
+    const spacer: ContainerProps = { type: "Container", grow: 1, children: [] };
+
+    return {
+        type: "RowLayout",
+        columnSize: "grow",
+        padding: 4,
+        children: values.dynamicFilterButtonPosition === "end" ? [spacer, button] : [button, spacer]
     };
 }
 

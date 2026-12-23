@@ -3,6 +3,7 @@ import { ReactElement } from "react";
 import { GalleryContainerProps } from "../typings/GalleryProps";
 import { GalleryWidget } from "./components/GalleryWidget";
 import { useGalleryContainer } from "./model/hooks/useGalleryContainer";
+import "./ui/DynamicFilter.scss";
 
 export function Gallery(props: GalleryContainerProps): ReactElement {
     const container = useGalleryContainer(props);

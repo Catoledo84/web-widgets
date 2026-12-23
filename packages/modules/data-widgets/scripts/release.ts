@@ -24,7 +24,13 @@ async function main(): Promise<void> {
             cloneTestProject,
             copyWidgetsToProject,
             copyThemesourceToProject,
-            copyActionsFiles(["Export_To_Excel.js", "Reset_All_Filters.js", "Reset_Filter.js", "Clear_Selection.js"]),
+            copyActionsFiles([
+                "Export_To_Excel.js",
+                "Reset_All_Filters.js",
+                "Reset_Filter.js",
+                "Clear_Selection.js",
+                "Open_Dynamic_Filter.js"
+            ]),
             bundleXLSX,
             writeModuleVersion,
             copyModuleLicense,
